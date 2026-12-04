@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CartBell: real-time cart and checkout alerts in Discord and Slack</title>
-<meta name="description" content="CartBell is a Shopify app that posts live cart, checkout and order activity from your store into Discord or Slack. See every cart, live.">
+<meta name="description" content="CartBell is a Shopify app that posts live cart, checkout and order activity from your store into Discord or Slack, and shows the same activity in a live feed inside the app.">
 <link rel="canonical" href="https://cartbell.site/">
 <meta name="theme-color" content="#0D1726">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CartBell">
 <meta property="og:title" content="CartBell: see every cart, live">
-<meta property="og:description" content="Real-time cart & checkout alerts in Discord and Slack for Shopify stores.">
+<meta property="og:description" content="Real-time cart and checkout alerts in Discord or Slack, plus a live feed inside the Shopify app.">
 <meta property="og:url" content="https://cartbell.site/">
 <meta property="og:image" content="https://cartbell.site/icon.png">
 <meta name="twitter:card" content="summary">
@@ -30,6 +30,7 @@
      ======================================================================== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
   <symbol id="i-credit" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
@@ -121,10 +122,10 @@
           <span style="color:#5865F2"><svg><use href="#m-discord"/></svg></span>
           <span><svg><use href="#m-slack"/></svg></span>
         </span>
-        Real-time cart &amp; checkout alerts in Discord and Slack
+        Real-time cart &amp; checkout alerts in Discord, Slack and Shopify
       </span>
       <h1 class="h-hero" id="hero-title">See every cart, <span class="mark">live.</span></h1>
-      <p class="lead">Get real-time cart and checkout notifications in Discord or Slack. Stay connected to your Shopify store without constantly checking your dashboard.</p>
+      <p class="lead">Get real-time cart and checkout notifications in Discord or Slack, and watch the same activity in a live feed inside Shopify.</p>
       <div class="hero-ctas">
         <a class="btn btn--primary" href="#pricing" data-add-to-shopify>
           Add to Shopify
@@ -300,7 +301,7 @@
     <div class="section-head">
       <span class="label">Features</span>
       <h2 class="h-section" id="features-title">Know what's happening in your store.</h2>
-      <p class="lead">Real-time alerts. Less guesswork. No need to keep refreshing your dashboard.</p>
+      <p class="lead">Real-time alerts in Discord or Slack, and a live feed inside the app that updates on its own.</p>
     </div>
 
     <div class="feature-grid">
@@ -359,6 +360,12 @@
       </article>
 
       <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-activity"/></svg></div>
+        <h3 class="h-card">Live feed in Shopify</h3>
+        <p>Open Live feed in the app to follow recent carts as they happen: status, items, value, location and the same timeline as your alerts. Filter by browsing, checkout, purchased or abandoned.</p>
+      </article>
+
+      <article class="card">
         <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-credit"/></svg></div>
         <h3 class="h-card">Every step, cart to paid</h3>
         <p>Choose the events that matter to you.</p>
@@ -393,7 +400,7 @@
       <article class="card">
         <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-eye-off"/></svg></div>
         <h3 class="h-card">Hide customer emails</h3>
-        <p>Turn on the privacy option to mask emails in your posts.</p>
+        <p>Turn on the privacy option to mask emails in your posts and in the live feed.</p>
         <span class="email-demo"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg>ha•••@gmail.com</span>
       </article>
 
@@ -408,6 +415,78 @@
         <h3 class="h-card">Only city and country</h3>
         <p>From addresses, CartBell stores only the city and country. Enough context to see where carts come from.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========================================================================
+     Live feed
+     ======================================================================== -->
+<section class="section section--light" id="live-feed" aria-labelledby="live-feed-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="label">Live feed</span>
+      <h2 class="h-section" id="live-feed-title">Watch every cart, inside Shopify.</h2>
+      <p class="lead">The same timeline that updates your Discord or Slack posts also appears in a live feed in the app. New carts show up within a few seconds, and you can filter by status.</p>
+    </div>
+
+    <p class="visually-hidden">Illustration of the CartBell Live feed in the Shopify app. A purchased cart is shown with its status, total, items, location and the same summarized timeline that appears in the Discord and Slack alerts.</p>
+    <div class="feed-frame" aria-hidden="true">
+      <div class="feed-chrome">
+        <img src="/icon.png" alt="" width="22" height="22">
+        <span>Live feed</span>
+        <span class="feed-chrome-live"><span class="live-dot"></span>Live</span>
+      </div>
+      <div class="feed-page">
+        <div class="feed-toolbar">
+          <div class="feed-filters">
+            <span class="feed-chip is-on">All</span>
+            <span class="feed-chip">Browsing</span>
+            <span class="feed-chip">In checkout</span>
+            <span class="feed-chip">Purchased</span>
+            <span class="feed-chip">Abandoned</span>
+          </div>
+          <div class="feed-updated"><span class="live-dot"></span> Live · updated 2:14 PM</div>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-card-top">
+            <div class="feed-card-id">
+              <span class="feed-badge feed-badge--purchased">Purchased</span>
+              <strong>Cart #T4 · Order #1001</strong>
+            </div>
+            <span class="feed-ago">a few seconds ago</span>
+          </div>
+          <div class="feed-meta">
+            <strong class="feed-total">$84.00</strong>
+            <span>💰 Paid</span>
+            <span class="feed-muted">2 items</span>
+            <span class="feed-muted">📍 Reykjavik, Iceland</span>
+            <span class="feed-muted">👤 Jamie Cole · ja•••@example.com</span>
+            <span class="feed-muted">🚚 Standard shipping</span>
+          </div>
+          <div class="feed-cols">
+            <div>
+              <div class="feed-col-title">Timeline</div>
+              <div class="feed-tl"><span class="feed-tl-time">2:02 PM</span><span>➕ Added 1× Trail Runner Sneakers · Size 42</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:05 PM</span><span>➕ Added 1× Merino Wool Socks</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:08 PM</span><span>🛍️ Checkout started</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:09 PM</span><span>✉️ Contact details added</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:10 PM</span><span>📍 Shipping address added</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:11 PM</span><span>🚚 Delivery: Standard shipping</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:12 PM</span><span>💳 Payment info added</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:13 PM</span><span>✅ Checkout completed — waiting for the order</span></div>
+              <div class="feed-tl"><span class="feed-tl-time">2:14 PM</span><span>✅ Order #1001 · 💰 Paid</span></div>
+            </div>
+            <div>
+              <div class="feed-col-title">Ordered</div>
+              <div class="feed-item">1× Trail Runner Sneakers · Size 42 — $69.00</div>
+              <div class="feed-item">1× Merino Wool Socks — $15.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -435,8 +514,8 @@
       </li>
       <li class="step">
         <div class="step-top"><span class="step-num" aria-hidden="true">3</span><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></div>
-        <h3 class="h-card"><span class="visually-hidden">Step 3: </span>Choose which events you want to receive.</h3>
-        <p>Carts, checkouts, orders placed and orders paid. Your store keeps moving. Stay in the loop.</p>
+        <h3 class="h-card"><span class="visually-hidden">Step 3: </span>Watch the live feed, and your channel.</h3>
+        <p>Carts, checkouts and orders appear in the Live feed inside Shopify, and as posts in Discord or Slack.</p>
       </li>
     </ol>
     <div class="steps-cta">
@@ -512,7 +591,7 @@
     <div class="faq-list">
       <details class="faq-item">
         <summary>What does CartBell do?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
-        <div class="faq-answer"><p>CartBell is a Shopify app that posts live cart, checkout and order activity from your store into Discord or Slack channels.</p></div>
+        <div class="faq-answer"><p>CartBell is a Shopify app that posts live cart, checkout and order activity from your store into Discord or Slack channels. You can also follow the same activity in a live feed inside the app.</p></div>
       </details>
       <details class="faq-item">
         <summary>Which events can I get notified about?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
@@ -536,7 +615,7 @@
       <details class="faq-item">
         <summary>What customer information does CartBell show and store?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
         <div class="faq-answer">
-          <p>Posts show the cart's items, total and location as city and country. From addresses, only the city and country are stored. You can also hide customer emails in posts, so they appear like ha•••@gmail.com.</p>
+          <p>Posts and the in-app live feed show the cart's items, total and location as city and country. From addresses, only the city and country are stored. You can also hide customer emails, so they appear like ha•••@gmail.com.</p>
           <p>Read the full <a href="/privacy/">privacy policy</a>.</p>
         </div>
       </details>
@@ -585,12 +664,13 @@
           <img src="/icon.png" alt="" width="38" height="38">
           <span>CartBell</span>
         </a>
-        <p>Real-time cart &amp; checkout alerts in Discord and Slack.</p>
+        <p>Real-time cart &amp; checkout alerts in Discord, Slack and a live feed in Shopify.</p>
       </div>
       <nav class="footer-col" aria-labelledby="footer-product">
         <h2 id="footer-product">Product</h2>
         <ul>
           <li><a href="#features">Features</a></li>
+          <li><a href="#live-feed">Live feed</a></li>
           <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
