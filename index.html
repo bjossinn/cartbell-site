@@ -1,1 +1,905 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CartBell: Live Cart Alerts</title><link rel="icon" href="/icon.png"><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}h1{font-size:2rem}h2{margin-top:2rem;font-size:1.25rem}a{color:#5b3cc4}footer{margin-top:3rem;font-size:.85rem;color:#666}</style></head><body><img src="/icon.png" alt="CartBell" width="96" height="96"><h1>CartBell: Live Cart Alerts</h1><p>See every cart as it happens: live Discord and Slack posts that update as customers shop. A Shopify app.</p><p><a href="/privacy/">Privacy policy</a></p><footer>&copy; 2026 CartBell &middot; <a href="/">Home</a> &middot; <a href="/privacy/">Privacy</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartBell: real-time cart and checkout alerts in Discord and Slack</title>
+<meta name="description" content="CartBell is a Shopify app that posts live cart, checkout and order activity from your store into Discord or Slack. See every cart, live.">
+<link rel="canonical" href="https://cartbell.site/">
+<meta name="theme-color" content="#0D1726">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CartBell">
+<meta property="og:title" content="CartBell: see every cart, live">
+<meta property="og:description" content="Real-time cart & checkout alerts in Discord and Slack for Shopify stores.">
+<meta property="og:url" content="https://cartbell.site/">
+<meta property="og:image" content="https://cartbell.site/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+
+<!-- ========================================================================
+     Icon sprite: Lucide-style UI icons + simplified Discord / Slack / Shopify marks
+     ======================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-credit" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+
+  <!-- Brand marks (filled) -->
+  <symbol id="m-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></symbol>
+  <symbol id="m-slack" viewBox="0 0 24 24">
+    <path fill="#E01E5A" stroke="none" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52ZM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313Z"/>
+    <path fill="#36C5F0" stroke="none" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834ZM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Z"/>
+    <path fill="#2EB67D" stroke="none" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834ZM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Z"/>
+    <path fill="#ECB22E" stroke="none" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52ZM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"/>
+  </symbol>
+  <symbol id="m-shopify" viewBox="0 0 24 24">
+    <path fill="none" stroke="#5E8E3E" stroke-width="1.7" stroke-linecap="round" d="M8.6 8.4V6.3a3.4 3.4 0 0 1 6.8 0v2.1"/>
+    <path fill="#95BF47" stroke="none" d="M5.1 7.4h13.8a.8.8 0 0 1 .8.73l1.2 13.1a.8.8 0 0 1-.8.87H3.9a.8.8 0 0 1-.8-.87l1.2-13.1a.8.8 0 0 1 .8-.73Z"/>
+    <path fill="#5E8E3E" stroke="none" d="M16.6 7.4h2.3a.8.8 0 0 1 .8.73l1.2 13.1a.8.8 0 0 1-.8.87h-2.4Z"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13.6 11.6c-.4-.5-1.1-.8-1.9-.8-1.1 0-1.9.6-1.9 1.4 0 1.9 4 1.2 4 3.3 0 .9-.9 1.6-2.1 1.6-.9 0-1.7-.4-2.2-1"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========================================================================
+     Header
+     ======================================================================== -->
+<header class="site-header" id="top">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="/" aria-label="CartBell home">
+        <img src="/icon.png" alt="" width="38" height="38">
+        <span>CartBell</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="#pricing" data-add-to-shopify>Add to Shopify</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn--primary btn--block" href="#pricing" data-add-to-shopify>Add to Shopify</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ========================================================================
+     Hero
+     ======================================================================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="label hero-eyebrow">
+        <span class="marks" aria-hidden="true">
+          <span><svg><use href="#m-shopify"/></svg></span>
+          <span style="color:#5865F2"><svg><use href="#m-discord"/></svg></span>
+          <span><svg><use href="#m-slack"/></svg></span>
+        </span>
+        Real-time cart &amp; checkout alerts in Discord and Slack
+      </span>
+      <h1 class="h-hero" id="hero-title">See every cart, <span class="mark">live.</span></h1>
+      <p class="lead">Get real-time cart and checkout notifications in Discord or Slack. Stay connected to your Shopify store without constantly checking your dashboard.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href="#pricing" data-add-to-shopify>
+          Add to Shopify
+          <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+        <a class="btn btn--secondary" href="#how-it-works">See how it works</a>
+      </div>
+      <ul class="hero-points text-sm">
+        <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Free plan available</li>
+        <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Billed through Shopify</li>
+        <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Discord and Slack</li>
+      </ul>
+    </div>
+
+    <!-- Illustration: mock CartBell posts in Discord and Slack, matching the real app renderers -->
+    <div class="live-demo on-dark" id="live-demo">
+      <p class="visually-hidden">Illustration: a CartBell post in Discord and Slack for one cart. The same post is edited as items are added, then a new post appears when checkout starts and when the order is paid, matching CartBell's Smart update mode.</p>
+      <div class="demo-top">
+        <span class="live-pill" aria-hidden="true"><span class="live-dot"></span>Live store activity</span>
+        <button class="demo-pause" type="button" aria-pressed="false" hidden>
+          <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+          <span class="demo-pause-label">Pause</span>
+          <span class="visually-hidden">live preview</span>
+        </button>
+      </div>
+
+      <div aria-hidden="true">
+        <div class="app-window">
+          <div class="window-bar">
+            <span class="mark-badge mark-badge--discord" style="color:#fff"><svg><use href="#m-discord"/></svg></span>
+            <span class="channel"><svg class="icon"><use href="#i-hash"/></svg>store-activity</span>
+            <span class="app-name">Discord</span>
+          </div>
+          <div class="feed feed--discord" data-feed="discord">
+            <div class="msg-wrap"><div class="msg-clip"><div class="msg">
+              <img class="msg-avatar" src="/icon.png" alt="" width="36" height="36">
+              <div class="msg-body">
+                <div class="msg-head"><span class="msg-name">CartBell</span><span class="app-tag app-tag--bot">BOT</span><span class="msg-meta"><span class="msg-time">Today at 2:05 PM</span><span class="post-edited">(edited)</span></span></div>
+                <div class="embed embed--cart">
+                  <div class="embed-title">🛒 CART ACTIVE · #T4</div>
+                  <div class="embed-total">$84.00</div>
+                  <div class="embed-section">
+                    <div class="embed-label">Timeline</div>
+                    <div class="tl">
+                      <div class="tl-row"><span class="tl-time">2:02 PM</span><span class="tl-text">➕ Added 1× Trail Runner Sneakers · Size 42</span></div>
+                      <div class="tl-row"><span class="tl-time">2:05 PM</span><span class="tl-text">➕ Added 1× Merino Wool Socks</span></div>
+                    </div>
+                  </div>
+                  <div class="embed-section">
+                    <div class="embed-label">🛒 In cart · 2 items</div>
+                    <div class="embed-item"><b>1×</b> Trail Runner Sneakers · Size 42 — $69.00</div>
+                    <div class="embed-item"><b>1×</b> Merino Wool Socks — $15.00</div>
+                  </div>
+                  <div class="embed-fields">
+                    <span class="field"><span class="field-label">Last activity</span><span class="field-value">a few seconds ago</span></span>
+                  </div>
+                  <div class="embed-foot"><span>Cart #T4</span><span class="foot-sep">•</span><span>Today at 2:05 PM</span></div>
+                </div>
+              </div>
+            </div></div></div>
+          </div>
+        </div>
+
+        <div class="app-window">
+          <div class="window-bar">
+            <span class="mark-badge mark-badge--slack"><svg><use href="#m-slack"/></svg></span>
+            <span class="channel"><svg class="icon"><use href="#i-hash"/></svg>sales</span>
+            <span class="app-name">Slack</span>
+          </div>
+          <div class="feed feed--slack" data-feed="slack">
+            <div class="msg-wrap"><div class="msg-clip"><div class="msg">
+              <img class="msg-avatar" src="/icon.png" alt="" width="36" height="36">
+              <div class="msg-body">
+                <div class="msg-head"><span class="msg-name">CartBell</span><span class="app-tag">APP</span><span class="msg-meta"><span class="msg-time">2:05 PM</span><span class="post-edited">(edited)</span></span></div>
+                <div class="slack-attach slack-attach--cart">
+                  <div class="slack-header">🛒 CART ACTIVE · #T4</div>
+                  <div class="slack-total">$84.00</div>
+                  <div class="slack-section">
+                    <div class="embed-label">Timeline</div>
+                    <div class="tl">
+                      <div class="tl-row"><span class="slack-code">2:02 PM</span><span class="tl-text">➕ Added 1× Trail Runner Sneakers · Size 42</span></div>
+                      <div class="tl-row"><span class="slack-code">2:05 PM</span><span class="tl-text">➕ Added 1× Merino Wool Socks</span></div>
+                    </div>
+                  </div>
+                  <div class="slack-section">
+                    <div class="embed-label">🛒 In cart · 2 items</div>
+                    <div class="slack-item"><b>1×</b> Trail Runner Sneakers · Size 42 — $69.00</div>
+                    <div class="slack-item"><b>1×</b> Merino Wool Socks — $15.00</div>
+                  </div>
+                  <div class="slack-fields">
+                    <span class="field"><span class="field-label">Last activity</span><span class="field-value">Today at 2:05 PM</span></span>
+                  </div>
+                  <div class="slack-context">Cart #T4</div>
+                </div>
+              </div>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     Integrations
+     ======================================================================== -->
+<section class="section section--light" id="integrations" aria-labelledby="integrations-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="label">Integrations</span>
+      <h2 class="h-section" id="integrations-title">Your store. Your favorite workspace.</h2>
+      <p class="lead">Connect CartBell to Discord or Slack and receive store activity where your team already works.</p>
+    </div>
+
+    <div class="flow" aria-hidden="true">
+      <div class="flow-node">
+        <div class="flow-tile"><svg><use href="#m-shopify"/></svg></div>
+        <span class="flow-caption">Shopify</span>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-node">
+        <div class="flow-tile flow-tile--icon"><img src="/icon.png" alt="" width="88" height="88"></div>
+        <span class="flow-caption">CartBell</span>
+      </div>
+      <svg class="flow-fork" viewBox="0 0 72 160" preserveAspectRatio="none">
+        <path d="M0 64 H22 C38 64 34 32 50 32 H72"/>
+        <path d="M0 64 H22 C38 64 34 112 50 112 H72"/>
+      </svg>
+      <div class="flow-targets">
+        <div class="flow-target">
+          <div class="flow-tile" style="color:#5865F2"><svg><use href="#m-discord"/></svg></div>
+          <span class="flow-caption">Discord</span>
+        </div>
+        <div class="flow-target">
+          <div class="flow-tile"><svg><use href="#m-slack"/></svg></div>
+          <span class="flow-caption">Slack</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="integration-grid">
+      <article class="card integration-card">
+        <div class="card-top">
+          <span class="mark-badge mark-badge--discord" style="color:#fff" aria-hidden="true"><svg><use href="#m-discord"/></svg></span>
+          <h3 class="h-card">Discord</h3>
+        </div>
+        <p>Connect a channel with a Discord webhook. Each cart gets its own post that keeps itself up to date.</p>
+      </article>
+      <article class="card integration-card">
+        <div class="card-top">
+          <span class="mark-badge mark-badge--slack" aria-hidden="true"><svg><use href="#m-slack"/></svg></span>
+          <h3 class="h-card">Slack</h3>
+        </div>
+        <p>Connect your workspace with Add to Slack and get store activity in the channel your team already uses.</p>
+      </article>
+      <article class="card integration-card">
+        <div class="card-top">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+          <h3 class="h-card">More than one channel</h3>
+        </div>
+        <p>Use Discord and Slack side by side on paid plans: up to 3 channels on Pro, unlimited on Plus.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     Features
+     ======================================================================== -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="label">Features</span>
+      <h2 class="h-section" id="features-title">Know what's happening in your store.</h2>
+      <p class="lead">Real-time alerts. Less guesswork. No need to keep refreshing your dashboard.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="card feature-card--wide">
+        <div>
+          <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-refresh"/></svg></div>
+          <h3 class="h-card">One live post per cart</h3>
+          <p>Each shopper's cart becomes a single post in your channel. It updates as the cart changes: items, total, and location like city and country.</p>
+        </div>
+        <div class="post-visual on-dark" aria-hidden="true">
+          <div class="msg">
+            <img class="msg-avatar" src="/icon.png" alt="" width="36" height="36">
+            <div class="msg-body">
+              <div class="msg-head"><span class="msg-name">CartBell</span><span class="app-tag app-tag--bot">BOT</span><span class="msg-meta"><span class="msg-time">Today at 2:14 PM</span><span class="post-edited">(edited)</span></span></div>
+              <div class="embed embed--purchased">
+                <div class="embed-title">✅ PURCHASED · #1001 · #T4</div>
+                <div class="embed-total">$84.00</div>
+                <div class="embed-paid">💰 Paid</div>
+                <div class="embed-section">
+                  <div class="embed-label">Timeline</div>
+                  <div class="tl">
+                    <div class="tl-row"><span class="tl-time">2:02 PM</span><span class="tl-text">➕ Added 1× Trail Runner Sneakers · Size 42</span></div>
+                    <div class="tl-row"><span class="tl-time">2:05 PM</span><span class="tl-text">➕ Added 1× Merino Wool Socks</span></div>
+                    <div class="tl-row"><span class="tl-time">2:08 PM</span><span class="tl-text">🛍️ Checkout started</span></div>
+                    <div class="tl-row"><span class="tl-time">2:09 PM</span><span class="tl-text">✉️ Contact details added</span></div>
+                    <div class="tl-row"><span class="tl-time">2:10 PM</span><span class="tl-text">📍 Shipping address added</span></div>
+                    <div class="tl-row"><span class="tl-time">2:11 PM</span><span class="tl-text">🚚 Delivery: Standard shipping</span></div>
+                    <div class="tl-row"><span class="tl-time">2:12 PM</span><span class="tl-text">💳 Payment info added</span></div>
+                    <div class="tl-row"><span class="tl-time">2:13 PM</span><span class="tl-text">🧾 Checkout completed — waiting for the order</span></div>
+                    <div class="tl-row"><span class="tl-time">2:14 PM</span><span class="tl-text">✅ Order #1001 · 💰 Paid</span></div>
+                    <div class="tl-row"><span class="tl-time">2:14 PM</span><span class="tl-text">💰 Payment received</span></div>
+                  </div>
+                </div>
+                <div class="embed-section">
+                  <div class="embed-label">🧾 Ordered · 2 items</div>
+                  <div class="embed-item"><b>1×</b> Trail Runner Sneakers · Size 42 — $69.00</div>
+                  <div class="embed-item"><b>1×</b> Merino Wool Socks — $15.00</div>
+                </div>
+                <div class="embed-fields">
+                  <span class="field"><span class="field-label">Last activity</span><span class="field-value">a few seconds ago</span></span>
+                  <span class="field"><span class="field-label">Customer</span><span class="field-value">Jamie Cole<br>ja•••@example.com</span></span>
+                  <span class="field"><span class="field-label">Ships to</span><span class="field-value">Reykjavik, Iceland</span></span>
+                  <span class="field"><span class="field-label">Delivery</span><span class="field-value">Standard shipping<br>2–4 business days</span></span>
+                  <span class="field"><span class="field-label">Order</span><span class="field-value"><a href="#">Order #1001</a></span></span>
+                </div>
+                <div class="embed-foot"><span>Cart #T4</span><span class="foot-sep">•</span><span>Today at 2:14 PM</span></div>
+              </div>
+              <ul class="post-steps">
+                <li><svg class="icon"><use href="#i-check"/></svg>CART ACTIVE</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>IN CHECKOUT</li>
+                <li class="is-current"><svg class="icon"><use href="#i-check"/></svg>PURCHASED</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-credit"/></svg></div>
+        <h3 class="h-card">Every step, cart to paid</h3>
+        <p>Choose the events that matter to you.</p>
+        <ul class="chip-list" aria-label="Supported events">
+          <li>Cart created</li><li>Cart updated</li><li>Checkout started</li><li>Checkout updated</li><li>Order placed</li><li>Order paid</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></div>
+        <h3 class="h-card">Abandoned cart marking</h3>
+        <p>Carts with no activity for a set number of hours are marked abandoned. You pick the hours.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></div>
+        <h3 class="h-card">Choose how posts behave</h3>
+        <p>Keep your channel calm or keep the newest activity in view.</p>
+        <ul class="mode-list">
+          <li><strong>Edit in place.</strong> Quiet updates to the same post.</li>
+          <li><strong>Always repost.</strong> Newest activity at the bottom.</li>
+          <li><strong>Smart.</strong> Edits, and reposts at checkout start and purchase.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-user-check"/></svg></div>
+        <h3 class="h-card">Returning shoppers, same post</h3>
+        <p>When a cart or customer comes back within a set number of days, CartBell updates their existing post instead of creating a new one.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-eye-off"/></svg></div>
+        <h3 class="h-card">Hide customer emails</h3>
+        <p>Turn on the privacy option to mask emails in your posts.</p>
+        <span class="email-demo"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg>ha•••@gmail.com</span>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></div>
+        <h3 class="h-card">Multiple channels</h3>
+        <p>Send activity to more than one Discord or Slack channel on paid plans.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-map-pin"/></svg></div>
+        <h3 class="h-card">Only city and country</h3>
+        <p>From addresses, CartBell stores only the city and country. Enough context to see where carts come from.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     How it works
+     ======================================================================== -->
+<section class="section section--navy on-dark" id="how-it-works" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="label">How it works</span>
+      <h2 class="h-section" id="how-title">From shopping cart to notification.</h2>
+      <p class="lead">Three steps, and your store's activity goes straight to Discord or Slack.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-top"><span class="step-num" aria-hidden="true">1</span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></div>
+        <h3 class="h-card"><span class="visually-hidden">Step 1: </span>Install CartBell on your Shopify store.</h3>
+        <p>Add the app to your store. Plans are billed through Shopify.</p>
+      </li>
+      <li class="step">
+        <div class="step-top"><span class="step-num" aria-hidden="true">2</span><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></div>
+        <h3 class="h-card"><span class="visually-hidden">Step 2: </span>Connect Discord or Slack.</h3>
+        <p>Paste a Discord webhook, or connect your workspace with Add to Slack.</p>
+      </li>
+      <li class="step">
+        <div class="step-top"><span class="step-num" aria-hidden="true">3</span><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></div>
+        <h3 class="h-card"><span class="visually-hidden">Step 3: </span>Choose which events you want to receive.</h3>
+        <p>Carts, checkouts, orders placed and orders paid. Your store keeps moving. Stay in the loop.</p>
+      </li>
+    </ol>
+    <div class="steps-cta">
+      <a class="btn btn--primary" href="#pricing" data-add-to-shopify>
+        Add to Shopify
+        <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     Pricing
+     ======================================================================== -->
+<section class="section section--light" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="label">Pricing</span>
+      <h2 class="h-section" id="pricing-title">Simple monthly pricing.</h2>
+      <p class="lead">Start on the free plan. Pro and Plus come with a 7-day free trial.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="plan" aria-labelledby="plan-free">
+        <div class="plan-head"><h3 class="h-card" id="plan-free">Free</h3></div>
+        <p class="plan-summary">Get started at no cost.</p>
+        <p class="plan-price"><span class="amount">$0</span><span class="per">/ month</span></p>
+        <ul class="plan-features">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>30 carts a month</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 Discord or Slack channel</li>
+        </ul>
+        <a class="btn btn--secondary btn--block" href="#pricing" data-add-to-shopify>Add to Shopify</a>
+      </article>
+
+      <article class="plan plan--featured on-dark" aria-labelledby="plan-pro">
+        <div class="plan-head"><h3 class="h-card" id="plan-pro">Pro</h3><span class="plan-tag">7-day free trial</span></div>
+        <p class="plan-summary">More carts, with Discord and Slack.</p>
+        <p class="plan-price"><span class="amount">$7.99</span><span class="per">/ month</span></p>
+        <ul class="plan-features">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>500 carts a month</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Discord and Slack</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Up to 3 channels</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#pricing" data-add-to-shopify>Start free trial</a>
+      </article>
+
+      <article class="plan" aria-labelledby="plan-plus">
+        <div class="plan-head"><h3 class="h-card" id="plan-plus">Plus</h3><span class="plan-tag">7-day free trial</span></div>
+        <p class="plan-summary">No limits on carts or channels.</p>
+        <p class="plan-price"><span class="amount">$19.99</span><span class="per">/ month</span></p>
+        <ul class="plan-features">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Unlimited carts</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Unlimited channels</li>
+        </ul>
+        <a class="btn btn--secondary btn--block" href="#pricing" data-add-to-shopify>Start free trial</a>
+      </article>
+    </div>
+    <p class="pricing-note text-sm">Prices in USD per month, billed through Shopify.</p>
+  </div>
+</section>
+
+<!-- ========================================================================
+     FAQ
+     ======================================================================== -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <div class="faq-intro">
+      <span class="label">FAQ</span>
+      <h2 class="h-section" id="faq-title">Questions, answered.</h2>
+      <p class="lead">Something else on your mind? Email <a href="mailto:bjorn@cartbell.site">bjorn@cartbell.site</a>.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What does CartBell do?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer"><p>CartBell is a Shopify app that posts live cart, checkout and order activity from your store into Discord or Slack channels.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Which events can I get notified about?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer"><p>Carts created and updated, checkouts started and updated, orders placed and orders paid. Carts with no activity for a set number of hours are marked abandoned, and you pick the hours.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Will my channel fill up with messages?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer">
+          <p>Each shopper's cart becomes one post that updates as the cart changes. You choose how posts behave: edit the post in place (quiet), always repost so the newest is at the bottom, or smart, which edits and reposts at checkout start and purchase.</p>
+          <p>If a cart or customer returns within a set number of days, their existing post is updated instead of creating a new one.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How do I connect Discord or Slack?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer"><p>Discord connects with a webhook. Slack connects with Add to Slack.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I send notifications to more than one channel?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer"><p>Yes, on paid plans. Free includes 1 Discord or Slack channel. Pro includes Discord and Slack with up to 3 channels. Plus has unlimited channels.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>What customer information does CartBell show and store?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer">
+          <p>Posts show the cart's items, total and location as city and country. From addresses, only the city and country are stored. You can also hide customer emails in posts, so they appear like ha•••@gmail.com.</p>
+          <p>Read the full <a href="/privacy/">privacy policy</a>.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How much does it cost?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer"><p>Free is $0 for 30 carts a month. Pro is $7.99 a month for 500 carts. Plus is $19.99 a month for unlimited carts and channels. Prices are in USD and billed monthly through Shopify. Pro and Plus include a 7-day free trial.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Who makes CartBell?<span class="chev" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-chevron-down"/></svg></span></summary>
+        <div class="faq-answer"><p>CartBell is made in Reykjavik, Iceland. You can reach us at <a href="mailto:bjorn@cartbell.site">bjorn@cartbell.site</a>.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     Final CTA
+     ======================================================================== -->
+<section class="section" style="padding-top:0" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-panel on-dark">
+      <img src="/icon.png" alt="" width="72" height="72">
+      <h2 class="h-section" id="cta-title">Stay in the loop.</h2>
+      <p class="lead">Bring your store's live shopping activity into your team's workspace.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href="#pricing" data-add-to-shopify>
+          Add to Shopify
+          <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+        <a class="btn btn--ghost-dark" href="#pricing">See pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========================================================================
+     Footer
+     ======================================================================== -->
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--light" href="/" aria-label="CartBell home">
+          <img src="/icon.png" alt="" width="38" height="38">
+          <span>CartBell</span>
+        </a>
+        <p>Real-time cart &amp; checkout alerts in Discord and Slack.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
+        <ul>
+          <li><a href="mailto:bjorn@cartbell.site">bjorn@cartbell.site</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of service</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> CartBell. Shopify, Discord and Slack are trademarks of their respective owners.</p>
+      <p>Made in Reykjavik, Iceland</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   Add to Shopify link: change it here, and only here.
+   Every element with [data-add-to-shopify] gets this URL.
+   ========================================================================= */
+const ADD_TO_SHOPIFY_URL = 'https://apps.shopify.com/cartbell-live-alerts';
+
+(function () {
+  'use strict';
+
+  document.querySelectorAll('[data-add-to-shopify]').forEach(function (link) {
+    link.href = ADD_TO_SHOPIFY_URL;
+  });
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Header border on scroll ---------- */
+  var header = document.querySelector('.site-header');
+  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.hidden = !open;
+  }
+  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
+  });
+  window.matchMedia('(min-width: 881px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+
+  /* ---------- Hero: one cart post that updates, then reposts at checkout and purchase ---------- */
+  var demo = document.getElementById('live-demo');
+  var feeds = {
+    discord: demo.querySelector('[data-feed="discord"]'),
+    slack: demo.querySelector('[data-feed="slack"]')
+  };
+  var pauseBtn = demo.querySelector('.demo-pause');
+  var pauseLabel = demo.querySelector('.demo-pause-label');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Sample cart matching renderDiscord / renderSlack in the CartBell app.
+  // Event wording comes from the engine. Emails are shown masked, as with Hide emails on.
+  var ev = function (time, emoji, text) { return { time: time, emoji: emoji, text: text }; };
+  var sneakers = { qty: '1×', label: 'Trail Runner Sneakers · Size 42 — $69.00' };
+  var socks = { qty: '1×', label: 'Merino Wool Socks — $15.00' };
+  var customerField = { name: 'Customer', value: 'Jamie Cole\nja•••@example.com', html: 'Jamie Cole<br>ja•••@example.com' };
+  var shipsField = { name: 'Ships to', value: 'Reykjavik, Iceland' };
+  var deliveryField = { name: 'Delivery', value: 'Standard shipping\n2–4 business days', html: 'Standard shipping<br>2–4 business days' };
+  var orderField = { name: 'Order', value: 'Order #1001', html: '<a href="#">Order #1001</a>' };
+
+  var cartEvents1 = [ev('2:02 PM', '➕', 'Added 1× Trail Runner Sneakers · Size 42')];
+  var cartEvents2 = cartEvents1.concat([ev('2:05 PM', '➕', 'Added 1× Merino Wool Socks')]);
+  var checkoutEvents = cartEvents2.concat([
+    ev('2:08 PM', '🛍️', 'Checkout started'),
+    ev('2:09 PM', '✉️', 'Contact details added'),
+    ev('2:10 PM', '📍', 'Shipping address added'),
+    ev('2:11 PM', '🚚', 'Delivery: Standard shipping')
+  ]);
+  var purchasedEvents = checkoutEvents.concat([
+    ev('2:12 PM', '💳', 'Payment info added'),
+    ev('2:13 PM', '🧾', 'Checkout completed — waiting for the order'),
+    ev('2:14 PM', '✅', 'Order #1001 · 💰 Paid'),
+    ev('2:14 PM', '💰', 'Payment received')
+  ]);
+
+  var stages = [
+    {
+      action: 'post',
+      status: 'cart',
+      title: '🛒 CART ACTIVE · #T4',
+      total: '$69.00',
+      clock: '2:02 PM',
+      lastRel: 'a few seconds ago',
+      lastAbs: 'Today at 2:02 PM',
+      edited: false,
+      events: cartEvents1,
+      itemsHeading: '🛒 In cart · 1 item',
+      items: [sneakers],
+      fields: [{ name: 'Last activity', value: 'a few seconds ago' }]
+    },
+    {
+      action: 'edit',
+      status: 'cart',
+      title: '🛒 CART ACTIVE · #T4',
+      total: '$84.00',
+      clock: '2:05 PM',
+      lastRel: 'a few seconds ago',
+      lastAbs: 'Today at 2:05 PM',
+      edited: true,
+      events: cartEvents2,
+      itemsHeading: '🛒 In cart · 2 items',
+      items: [sneakers, socks],
+      fields: [{ name: 'Last activity', value: 'a few seconds ago' }]
+    },
+    {
+      action: 'repost',
+      status: 'checkout',
+      title: '🛍️ IN CHECKOUT · #T4',
+      total: '$84.00',
+      clock: '2:11 PM',
+      lastRel: 'a few seconds ago',
+      lastAbs: 'Today at 2:11 PM',
+      edited: false,
+      events: checkoutEvents,
+      itemsHeading: '🛒 In cart · 2 items',
+      items: [sneakers, socks],
+      fields: [
+        { name: 'Last activity', value: 'a few seconds ago' },
+        customerField,
+        shipsField,
+        deliveryField
+      ]
+    },
+    {
+      action: 'repost',
+      status: 'purchased',
+      title: '✅ PURCHASED · #1001 · #T4',
+      total: '$84.00',
+      paid: '💰 Paid',
+      clock: '2:14 PM',
+      lastRel: 'a few seconds ago',
+      lastAbs: 'Today at 2:14 PM',
+      edited: false,
+      events: purchasedEvents,
+      itemsHeading: '🧾 Ordered · 2 items',
+      items: [sneakers, socks],
+      fields: [
+        { name: 'Last activity', value: 'a few seconds ago' },
+        customerField,
+        shipsField,
+        deliveryField,
+        orderField
+      ]
+    }
+  ];
+
+  var INTERVAL_MS = 3800;
+  // Start after the initial 2-item CART ACTIVE (edited) already in the HTML.
+  var index = 2;
+  var timer = null;
+  var userPaused = false;
+  var inView = true;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fieldValueHtml(f) {
+    if (f.html) return f.html;
+    return esc(f.value).replace(/\n/g, '<br>');
+  }
+
+  function itemsHtml(items, itemClass) {
+    return items.map(function (it) {
+      return '<div class="' + itemClass + '"><b>' + esc(it.qty) + '</b> ' + esc(it.label) + '</div>';
+    }).join('');
+  }
+
+  function timelineHtml(events, timeClass) {
+    return '<div class="tl">' + events.map(function (e) {
+      return '<div class="tl-row"><span class="' + timeClass + '">' + esc(e.time) + '</span>' +
+        '<span class="tl-text">' + e.emoji + ' ' + esc(e.text) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function fieldsHtml(fields, wrapClass) {
+    return '<div class="' + wrapClass + '">' + fields.map(function (f) {
+      return '<span class="field"><span class="field-label">' + esc(f.name) + '</span>' +
+        '<span class="field-value">' + fieldValueHtml(f) + '</span></span>';
+    }).join('') + '</div>';
+  }
+
+  function renderDiscord(stage) {
+    return '<div class="embed embed--' + stage.status + '">' +
+      '<div class="embed-title">' + esc(stage.title) + '</div>' +
+      '<div class="embed-total">' + esc(stage.total) + '</div>' +
+      (stage.paid ? '<div class="embed-paid">' + esc(stage.paid) + '</div>' : '') +
+      '<div class="embed-section"><div class="embed-label">Timeline</div>' + timelineHtml(stage.events, 'tl-time') + '</div>' +
+      '<div class="embed-section"><div class="embed-label">' + esc(stage.itemsHeading) + '</div>' + itemsHtml(stage.items, 'embed-item') + '</div>' +
+      fieldsHtml(stage.fields, 'embed-fields') +
+      '<div class="embed-foot"><span>Cart #T4</span><span class="foot-sep">•</span><span>' + esc(stage.lastAbs) + '</span></div>' +
+    '</div>';
+  }
+
+  function slackActivity(stage) {
+    var last = stage.fields[0] && stage.fields[0].name === 'Last activity'
+      ? { name: 'Last activity', value: stage.lastAbs }
+      : null;
+    var rest = stage.fields.slice(last ? 1 : 0);
+    return last ? [last].concat(rest) : stage.fields;
+  }
+
+  function renderSlack(stage) {
+    return '<div class="slack-attach slack-attach--' + stage.status + '">' +
+      '<div class="slack-header">' + esc(stage.title) + '</div>' +
+      '<div class="slack-total">' + esc(stage.total) +
+        (stage.paid ? '<div class="slack-paid">' + esc(stage.paid) + '</div>' : '') +
+      '</div>' +
+      '<div class="slack-section"><div class="embed-label">Timeline</div>' + timelineHtml(stage.events, 'slack-code') + '</div>' +
+      '<div class="slack-section"><div class="embed-label">' + esc(stage.itemsHeading) + '</div>' + itemsHtml(stage.items, 'slack-item') + '</div>' +
+      fieldsHtml(slackActivity(stage), 'slack-fields') +
+      '<div class="slack-context">Cart #T4</div>' +
+    '</div>';
+  }
+
+  function renderChrome(kind, stage) {
+    var time = kind === 'discord' ? ('Today at ' + stage.clock) : stage.clock;
+    var tag = kind === 'discord' ? '<span class="app-tag app-tag--bot">BOT</span>' : '<span class="app-tag">APP</span>';
+    var edited = stage.edited ? '<span class="post-edited">(edited)</span>' : '';
+    var head = '<div class="msg-head"><span class="msg-name">CartBell</span>' + tag +
+      '<span class="msg-meta"><span class="msg-time">' + esc(time) + '</span>' + edited + '</span></div>';
+    var body = kind === 'discord' ? renderDiscord(stage) : renderSlack(stage);
+    return '<div class="msg-clip"><div class="msg">' +
+      '<img class="msg-avatar" src="/icon.png" alt="" width="36" height="36">' +
+      '<div class="msg-body">' + head + body + '</div></div></div>';
+  }
+
+  function setStage(stage, animate) {
+    ['discord', 'slack'].forEach(function (kind) {
+      var feed = feeds[kind];
+      var existing = feed.querySelector('.msg-wrap');
+      if (stage.action === 'edit' && existing && animate) {
+        existing.classList.remove('is-entering');
+        existing.innerHTML = renderChrome(kind, stage);
+        existing.classList.remove('is-updating');
+        void existing.offsetWidth;
+        existing.classList.add('is-updating');
+        existing.addEventListener('animationend', function (e) {
+          if (e.target === existing.querySelector('.embed, .slack-attach')) existing.classList.remove('is-updating');
+        });
+        return;
+      }
+      var wrap = document.createElement('div');
+      wrap.className = 'msg-wrap' + (animate ? ' is-entering' : '');
+      wrap.innerHTML = renderChrome(kind, stage);
+      feed.innerHTML = '';
+      feed.appendChild(wrap);
+      wrap.addEventListener('animationend', function (e) {
+        if (e.target === wrap) wrap.classList.remove('is-entering');
+      });
+    });
+  }
+
+  function pushNext() {
+    var stage = stages[index % stages.length];
+    index += 1;
+    setStage(stage, true);
+  }
+
+  function shouldRun() { return !reduceMotion.matches && !userPaused && inView && !document.hidden; }
+  function sync() {
+    if (shouldRun()) {
+      if (!timer) timer = window.setInterval(pushNext, INTERVAL_MS);
+    } else if (timer) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+    demo.classList.toggle('is-paused', !shouldRun());
+    pauseBtn.hidden = reduceMotion.matches;
+  }
+
+  pauseBtn.addEventListener('click', function () {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    pauseLabel.textContent = userPaused ? 'Play' : 'Pause';
+    sync();
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      sync();
+    }, { threshold: 0.15 }).observe(demo);
+  }
+  document.addEventListener('visibilitychange', sync);
+  reduceMotion.addEventListener('change', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

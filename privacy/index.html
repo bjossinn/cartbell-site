@@ -1,23 +1,267 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CartBell Privacy Policy</title><link rel="icon" href="/icon.png"><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}h1{font-size:2rem}h2{margin-top:2rem;font-size:1.25rem}a{color:#5b3cc4}footer{margin-top:3rem;font-size:.85rem;color:#666}</style></head><body><h1>CartBell Privacy Policy</h1>
-<p><em>Last updated: December 2026</em></p>
-<p>CartBell ("the App") gives Shopify merchants live notifications about cart and checkout activity in their store. This policy explains what the App collects, why, and how it is handled.</p>
-<h2>Information we collect</h2>
-<p>When a merchant installs the App, we access the following through Shopify's APIs:</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — CartBell</title>
+<meta name="description" content="Privacy policy for CartBell, the Shopify app that posts live cart, checkout and order activity to Discord and Slack.">
+<link rel="canonical" href="https://cartbell.site/privacy/">
+<meta name="theme-color" content="#0D1726">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CartBell">
+<meta property="og:title" content="Privacy Policy — CartBell">
+<meta property="og:description" content="Privacy policy for CartBell, the Shopify app that posts live cart, checkout and order activity to Discord and Slack.">
+<meta property="og:url" content="https://cartbell.site/privacy/">
+<meta property="og:image" content="https://cartbell.site/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-credit" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+
+  <!-- Brand marks (filled) -->
+  <symbol id="m-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></symbol>
+  <symbol id="m-slack" viewBox="0 0 24 24">
+    <path fill="#E01E5A" stroke="none" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52ZM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313Z"/>
+    <path fill="#36C5F0" stroke="none" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834ZM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312Z"/>
+    <path fill="#2EB67D" stroke="none" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834ZM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312Z"/>
+    <path fill="#ECB22E" stroke="none" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52ZM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313Z"/>
+  </symbol>
+  <symbol id="m-shopify" viewBox="0 0 24 24">
+    <path fill="none" stroke="#5E8E3E" stroke-width="1.7" stroke-linecap="round" d="M8.6 8.4V6.3a3.4 3.4 0 0 1 6.8 0v2.1"/>
+    <path fill="#95BF47" stroke="none" d="M5.1 7.4h13.8a.8.8 0 0 1 .8.73l1.2 13.1a.8.8 0 0 1-.8.87H3.9a.8.8 0 0 1-.8-.87l1.2-13.1a.8.8 0 0 1 .8-.73Z"/>
+    <path fill="#5E8E3E" stroke="none" d="M16.6 7.4h2.3a.8.8 0 0 1 .8.73l1.2 13.1a.8.8 0 0 1-.8.87h-2.4Z"/>
+    <path fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13.6 11.6c-.4-.5-1.1-.8-1.9-.8-1.1 0-1.9.6-1.9 1.4 0 1.9 4 1.2 4 3.3 0 .9-.9 1.6-2.1 1.6-.9 0-1.7-.4-2.2-1"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========================================================================
+     Header
+     ======================================================================== -->
+<header class="site-header" id="top">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="/" aria-label="CartBell home">
+        <img src="/icon.png" alt="" width="38" height="38">
+        <span>CartBell</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#how-it-works">How it works</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="/#pricing" data-add-to-shopify>Add to Shopify</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container">
+      <ul>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#how-it-works">How it works</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn--primary btn--block" href="/#pricing" data-add-to-shopify>Add to Shopify</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="legal-section">
+  <div class="container">
+    <article class="legal">
+<h1>Privacy Policy</h1>
+<p>Effective date: December 4, 2026</p>
+
+<h2>Who we are</h2>
+<p>CartBell is a Shopify app operated by Björn Ingi Björnsson, Reykjavik, Iceland. Our website is cartbell.site. For privacy questions or requests, contact bjorn@cartbell.site.</p>
+<p>CartBell shows recent cart activity inside the Shopify admin and creates or updates live cart, checkout and order notifications in the Discord or Slack channels a merchant connects.</p>
+<p>The merchant is the controller of its shoppers' personal data: the merchant decides why that data is processed and which notification destinations to use. CartBell is the processor of shopper data and processes it on the merchant's instructions to provide the service.</p>
+<p>We act as controller of merchant and store-representative personal data where we use it to administer the merchant's relationship with CartBell, operate its account and manage its subscription.</p>
+
+<h2>Merchant and store information</h2>
+<p>CartBell receives store information from Shopify when the app is installed and when its home page loads. Depending on how the app is used, we process and store:</p>
 <ul>
-<li><strong>Store information:</strong> store name, domain, currency and language, and whether the store is a development store.</li>
-<li><strong>Cart and checkout activity:</strong> products and quantities in a cart, checkout progress (contact entered, address entered, delivery method chosen, payment info entered), totals, and order number and payment status.</li>
-<li><strong>Customer information shown in notifications:</strong> name, email address, phone number, and shipping city and country.</li>
-<li><strong>Technical identifiers:</strong> cart and checkout tokens, and an anonymous browser identifier supplied by Shopify, used to keep one notification per shopper.</li>
+  <li>Store name, Shopify store domain, currency and whether the store is a Shopify development store.</li>
+  <li>Shopify session information, including an Admin API access token, permissions and session expiry information. The normal installation uses an offline session. If an online staff session is created, session records may also contain the staff member's user ID, first name, last name and email address.</li>
+  <li>Plan, installation and uninstallation timestamps, monthly cart and suppressed-cart counts, pixel identifiers and authentication keys, and merchant settings for notification updates, abandonment timing and email masking.</li>
+  <li>Connected destination labels, Discord webhook URLs or Slack bot tokens, Slack workspace and channel identifiers and names, notification message references and the last delivery error.</li>
+  <li>Short-lived Slack authorisation state values used during connection setup.</li>
 </ul>
-<p>Storefront activity is collected by a Shopify web pixel. It runs only when the visitor's privacy choices allow analytics.</p>
-<p>We do <strong>not</strong> collect payment card details, full street addresses, passwords or browsing history outside the cart and checkout.</p>
-<h2>How we use the information</h2>
-<p>Only to build and update notifications in the Discord or Slack channels the merchant connects, and to show recent activity inside the App. We do not sell or rent data or use it for advertising, and we do not share it except with the merchant's chosen Discord or Slack workspace.</p>
-<h2>Retention</h2>
-<p>Cart activity is kept for 90 days and then deleted. Notifications already posted to Discord or Slack are controlled by the merchant in those services.</p>
-<h2>Your rights and data deletion</h2>
-<p>Customers can ask the merchant to access or delete their data. When Shopify sends us a customer redaction request, we delete the stored data and remove the related notifications from the merchant's channels. When a merchant uninstalls the App, all store data is deleted within 48 hours of Shopify's shop redaction request.</p>
-<h2>Security</h2>
-<p>Data is sent over HTTPS. Discord webhook URLs and Slack access tokens are encrypted at rest, and access to production systems is restricted.</p>
-<h2>Contact</h2>
-<p>Questions about this policy: <a href="mailto:bjorn@cartbell.site">bjorn@cartbell.site</a></p><footer>&copy; 2026 CartBell &middot; <a href="/">Home</a> &middot; <a href="/privacy/">Privacy</a></footer></body></html>
+<p>Shopify permissions requested by CartBell are read_orders, write_pixels and read_customer_events.</p>
+
+<h2>Shopper information and its sources</h2>
+<p>CartBell receives shopper activity through a Shopify storefront web pixel and Shopify cart, checkout and order webhooks.</p>
+<p>The pixel is configured for analytics only and runs only when the visitor's privacy choices allow analytics. It uses Shopify's browser identifier and a cart token obtained from the storefront cart cookie or the cart ID available at page load. If a visitor declines analytics, the pixel does not run. Cart and order activity can still arrive through Shopify webhooks, with a less detailed checkout timeline.</p>
+<p>Depending on the event and the information available, CartBell processes:</p>
+<ul>
+  <li>Store domain, event names and timestamps, Shopify pixel browser identifier, cart token, checkout token, order ID and order name.</li>
+  <li>Product and variant titles, variant IDs, quantities, item prices, line totals, cart or checkout totals and currency.</li>
+  <li>Cart and checkout activity, including items added or removed, checkout progress, whether payment information was submitted, purchase completion and order payment status.</li>
+  <li>Customer email address, phone number and name, shipping city and country, and the selected delivery method's title or description.</li>
+  <li>Activity status, such as active cart, checkout, purchased or abandoned, and an associated activity timeline.</li>
+</ul>
+<p>Shopify checkout and order webhooks can contain full shipping or billing addresses. CartBell does not store the raw webhook payloads or persist street addresses, postal codes or regions. It retains only the name, phone number, city and country described above from those address details.</p>
+<p>CartBell records payment-related activity and order financial status. It does not collect or store payment card numbers, CVV codes or full payment-method details.</p>
+<p>CartBell ignores point-of-sale orders and order webhooks that have neither a cart token nor a checkout token.</p>
+
+<h2>Why we process information</h2>
+<p>We use the information described above to connect the merchant's Shopify store, configure the pixel, match events to the relevant cart, maintain activity timelines, display recent activity in the app, and create or update notifications in the merchant's chosen channels.</p>
+<p>We also use merchant information to maintain connections, authenticate incoming pixel events, apply usage limits, manage plans and billing through Shopify, and handle privacy requests. CartBell does not use this data for advertising.</p>
+
+<h2>Legal bases under the GDPR</h2>
+<p>For personal data that we process as controller, the applicable legal bases are:</p>
+<ul>
+  <li>Performance of a contract, under Article 6(1)(b), where processing is necessary to provide CartBell to an individual merchant who is a party to our agreement.</li>
+  <li>Legitimate interests, under Article 6(1)(f), in administering a store's use of CartBell, maintaining its connections and securing the service, including when processing information about store representatives who are not themselves parties to the agreement. These interests must not be overridden by the individual's rights and interests.</li>
+  <li>Compliance with a legal obligation, under Article 6(1)(c), where necessary to meet applicable data-protection obligations.</li>
+</ul>
+<p>For shopper data, the merchant must establish and explain the lawful basis for its processing, including disclosure to Discord or Slack. Where consent is required, the merchant must obtain valid consent under Article 6(1)(a). The merchant's agreement with CartBell does not itself establish a lawful basis for processing shoppers' data.</p>
+<p>The pixel's analytics permission controls whether the pixel runs. Webhook processing and notification disclosures must also have a valid legal basis determined by the merchant.</p>
+
+<h2>Service providers and notification destinations</h2>
+<p>The providers involved in the documented service are:</p>
+<ul>
+  <li>Railway: hosts the CartBell application and PostgreSQL database and acts as our hosting subprocessor.</li>
+  <li>Shopify: provides the app platform, store and commerce data, web-pixel runtime and app billing.</li>
+  <li>Discord: receives notifications when the merchant connects a Discord channel using a webhook.</li>
+  <li>Slack: receives notifications when the merchant connects a Slack workspace and selects a channel.</li>
+</ul>
+<p>CartBell sends notifications to Discord or Slack only when the merchant connects that destination. Notifications may contain the cart's status and short identifier, item titles, quantities and prices, totals, payment status, activity timeline, customer name, contact information, shipping city and country, delivery method, last-activity time and a link to the order in Shopify admin.</p>
+<p>A notification may show the customer's email address. A phone number is shown only if no email address is available. When the merchant enables Hide emails, email addresses are masked in notifications and the recent-activity list, and phone numbers are hidden in notifications. This setting changes what is displayed; the underlying email address and phone number may still be stored in the activity record.</p>
+<p>CartBell may also send plan-limit notices to the connected channels. Merchant-triggered test notifications use fake sample data.</p>
+<p>Posts already delivered are held in the merchant's Discord or Slack workspace. The merchant is responsible for choosing appropriate channels and managing workspace access, retention and deletion.</p>
+
+<h2>Storage and security</h2>
+<p>The CartBell application and its PostgreSQL database run on Railway. Stored records include merchant settings, connection information, cart activity, associated checkout and order details, activity identifiers, notification references and usage counts.</p>
+<p>All app traffic uses HTTPS. Discord webhook URLs and Slack bot tokens are encrypted at rest using AES-256-GCM. The pixel endpoint uses a per-store authentication key and rate limiting.</p>
+<p>Shopify access tokens, storefront pixel keys, Discord webhook URLs and Slack bot tokens are encrypted at rest in our database using AES-256-GCM. Data in transit is protected with HTTPS.</p>
+
+<h2>Retention and deletion</h2>
+<ul>
+  <li>Automatic activity cleanup: a background job deletes cart activity records whose last activity is older than the configured retention period, which defaults to 90 days. Associated identifiers and notification references are deleted with those records. Existing Discord and Slack posts remain in place.</li>
+  <li>Other store records: store settings, destination records and monthly usage records are not covered by the 90-day activity cleanup. They are removed through the shop-redaction process described below.</li>
+  <li>Slack connection setup: authorisation state values are deleted after use or after one hour.</li>
+  <li>Customer data requests: when Shopify sends a customers/data_request webhook, CartBell looks for matching activity records using the customer email address and requested order IDs. The current handler logs only the matching thread IDs. It does not automatically produce, email or otherwise return a customer data export. Merchants should contact bjorn@cartbell.site for assistance with a request.</li>
+  <li>Customer deletion requests: when Shopify sends a customers/redact webhook, CartBell identifies matching retained records using the customer email address and requested order IDs, attempts to delete their associated Discord and Slack posts, and then deletes the matching activity records from its database.</li>
+  <li>App uninstall: Shopify sessions for the store are deleted immediately. The store is marked uninstalled, its plan is reset to Free and its pixel ID is cleared. Store settings, connected destinations, their encrypted credentials and cart activity records are retained so a reinstall can restore settings. Uninstall does not immediately erase all stored data.</li>
+  <li>Shop deletion: when Shopify sends a shop/redact webhook, CartBell deletes the store record and its associated destinations, activity records, identifiers, notification references and usage records. Shopify sessions for the store are also deleted. This process does not delete posts already delivered to Discord or Slack.</li>
+</ul>
+<p>Marking a cart as abandoned changes its status and updates its notification. It does not delete the data. The default abandonment interval is 24 hours of inactivity and can be changed by the merchant.</p>
+<p>Database deletion does not necessarily remove information from Discord or Slack. The merchant must manage remaining posts and copies in its workspace, including posts that CartBell could not delete during a customer-redaction request.</p>
+
+<h2>Your rights and how to contact us</h2>
+<p>Depending on applicable law and the legal basis for processing, individuals may request access to their personal data, correction, deletion, restriction of processing or data portability, and may object to processing based on legitimate interests. Where processing relies on consent, consent may be withdrawn without affecting the lawfulness of processing before withdrawal.</p>
+<p>Merchants and store representatives can contact bjorn@cartbell.site about personal data for which CartBell is controller.</p>
+<p>Shoppers should direct requests about a store's processing to that merchant, which is the controller. CartBell will assist the merchant with requests concerning data processed through the app. Shoppers may also contact bjorn@cartbell.site with questions about CartBell's processing.</p>
+<p>You may lodge a complaint with a competent data-protection authority, including Persónuvernd, the Icelandic Data Protection Authority, or the authority where you live or work or where an alleged infringement occurred.</p>
+
+<h2>Changes to this policy</h2>
+<p>We may update this policy to reflect changes to CartBell or applicable requirements. We will publish the revised policy with an updated effective date and provide any additional notice required by law.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--light" href="/" aria-label="CartBell home">
+          <img src="/icon.png" alt="" width="38" height="38">
+          <span>CartBell</span>
+        </a>
+        <p>Real-time cart &amp; checkout alerts in Discord and Slack.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-product">
+        <h2 id="footer-product">Product</h2>
+        <ul>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-company">
+        <h2 id="footer-company">Company</h2>
+        <ul>
+          <li><a href="mailto:bjorn@cartbell.site">bjorn@cartbell.site</a></li>
+          <li><a href="/privacy/" aria-current="page">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of service</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> CartBell. Shopify, Discord and Slack are trademarks of their respective owners.</p>
+      <p>Made in Reykjavik, Iceland</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ADD_TO_SHOPIFY_URL = 'https://apps.shopify.com/cartbell-live-alerts';
+(function () {
+  'use strict';
+  document.querySelectorAll('[data-add-to-shopify]').forEach(function (link) {
+    link.href = ADD_TO_SHOPIFY_URL;
+  });
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  var header = document.querySelector('.site-header');
+  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.hidden = !open;
+  }
+  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
+  });
+  window.matchMedia('(min-width: 881px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+})();
+</script>
+</body>
+</html>
