@@ -111,7 +111,7 @@
 <p>Effective date: December 4, 2026</p>
 
 <h2>Who we are</h2>
-<p>CartBell is a Shopify app operated by Björn Ingi Björnsson, Reykjavik, Iceland. Our website is cartbell.site. For privacy questions or requests, contact bjorn@cartbell.site.</p>
+<p>CartBell is a Shopify app by Hrafnastudio, operated by Björn Ingi Björnsson, Reykjavik, Iceland. Our website is cartbell.site. For privacy questions or requests, contact bjorn@cartbell.site.</p>
 <p>CartBell shows recent cart, checkout and order activity in a live feed inside the Shopify admin, and creates or updates notifications in the Discord or Slack channels a merchant connects. The live feed uses activity CartBell already stores; it does not collect additional shopper data.</p>
 <p>The merchant is the controller of its shoppers' personal data: the merchant decides why that data is processed and which notification destinations to use. CartBell is the processor of shopper data and processes it on the merchant's instructions to provide the service.</p>
 <p>We act as controller of merchant and store-representative personal data where we use it to administer the merchant's relationship with CartBell, operate its account and manage its subscription.</p>
@@ -130,6 +130,7 @@
 <h2>Shopper information and its sources</h2>
 <p>CartBell receives shopper activity through a Shopify storefront web pixel and Shopify cart, checkout and order webhooks.</p>
 <p>The pixel is configured for analytics only and runs only when the visitor's privacy choices allow analytics. It uses Shopify's browser identifier and a cart token obtained from the storefront cart cookie or the cart ID available at page load. If a visitor declines analytics, the pixel does not run. Cart and order activity can still arrive through Shopify webhooks, with a less detailed checkout timeline.</p>
+<p>CartBell posts a cart to a connected channel, and shows it in the in-app live feed, only after Shopify confirms it through a cart, checkout or order webhook. Pixel events alone are not posted or shown. Unconfirmed pixel-only activity is discarded after one hour and does not count toward a plan's monthly cart limit.</p>
 <p>Depending on the event and the information available, CartBell processes:</p>
 <ul>
   <li>Store domain, event names and timestamps, Shopify pixel browser identifier, cart token, checkout token, order ID and order name.</li>
@@ -167,25 +168,25 @@
 <p>CartBell sends notifications to Discord or Slack only when the merchant connects that destination. Notifications may contain the cart's status and short identifier, item titles, quantities and prices, totals, payment status, activity timeline, customer name, contact information, shipping city and country, delivery method, last-activity time and a link to the order in Shopify admin.</p>
 <p>A notification may show the customer's email address. A phone number is shown only if no email address is available. When the merchant enables Hide emails, email addresses are masked in notifications, the live feed and the recent-activity list, and phone numbers are hidden in notifications. This setting changes what is displayed; the underlying email address and phone number may still be stored in the activity record.</p>
 <p>CartBell may also send plan-limit notices to the connected channels. Merchant-triggered test notifications use fake sample data.</p>
-<p>Posts already delivered are held in the merchant's Discord or Slack workspace. The merchant is responsible for choosing appropriate channels and managing workspace access, retention and deletion.</p>
+<p>Messages already posted to a merchant's Discord or Slack channel are the merchant's copy. They remain in that workspace under the merchant's control. The merchant is responsible for choosing appropriate channels and managing workspace access, retention and deletion.</p>
+<p>When Shopify sends a customer redaction request, CartBell deletes the related Discord and Slack posts where it can: it queues each deletion and retries if Discord or Slack is temporarily unavailable. A post may remain if the channel was disconnected, the webhook or token no longer works, or Discord or Slack refuses the request. The merchant remains responsible for any remaining copies in its workspace.</p>
 
 <h2>Storage and security</h2>
 <p>The CartBell application and its PostgreSQL database run on Railway. Stored records include merchant settings, connection information, cart activity, associated checkout and order details, activity identifiers, notification references and usage counts.</p>
-<p>All app traffic uses HTTPS. Discord webhook URLs and Slack bot tokens are encrypted at rest using AES-256-GCM. The pixel endpoint uses a per-store authentication key and rate limiting.</p>
-<p>Shopify access tokens, storefront pixel keys, Discord webhook URLs and Slack bot tokens are encrypted at rest in our database using AES-256-GCM. Data in transit is protected with HTTPS.</p>
+<p>The database and its volumes are encrypted at rest by our host, Railway. All app traffic uses HTTPS. Secrets stored by the app (Shopify access and refresh tokens, storefront pixel keys, Discord webhook URLs and Slack bot tokens) are also encrypted at the app level using AES-256-GCM. The pixel endpoint uses a per-store authentication key and rate limiting.</p>
 
 <h2>Retention and deletion</h2>
 <ul>
   <li>Automatic activity cleanup: a background job deletes cart activity records whose last activity is older than the configured retention period, which defaults to 90 days. Associated identifiers and notification references are deleted with those records. Existing Discord and Slack posts remain in place.</li>
   <li>Other store records: store settings, destination records and monthly usage records are not covered by the 90-day activity cleanup. They are removed through the shop-redaction process described below.</li>
   <li>Slack connection setup: authorisation state values are deleted after use or after one hour.</li>
-  <li>Customer data requests: when Shopify sends a customers/data_request webhook, CartBell looks for matching activity records using the customer email address and requested order IDs. The current handler logs only the matching thread IDs. It does not automatically produce, email or otherwise return a customer data export. Merchants should contact bjorn@cartbell.site for assistance with a request.</li>
-  <li>Customer deletion requests: when Shopify sends a customers/redact webhook, CartBell identifies matching retained records using the customer email address and requested order IDs, attempts to delete their associated Discord and Slack posts, and then deletes the matching activity records from its database.</li>
-  <li>App uninstall: Shopify sessions for the store are deleted immediately. The store is marked uninstalled, its plan is reset to Free and its pixel ID is cleared. Store settings, connected destinations, their encrypted credentials and cart activity records are retained so a reinstall can restore settings. Uninstall does not immediately erase all stored data.</li>
+  <li>Customer data requests: when Shopify sends a customers/data_request webhook, CartBell records the request and looks up matching activity using the customer email address, phone number, customer ID and requested order IDs. The merchant can download that data as a file from Settings, under Customer data requests. Data-request records are removed after 90 days, or earlier if a matching customer redaction arrives.</li>
+  <li>Customer deletion requests: when Shopify sends a customers/redact webhook, CartBell identifies matching retained records using the customer email address, phone number, customer ID and requested order IDs. It then deletes the related Discord and Slack posts where it can (queued, with retries), and deletes the matching activity records and stored data requests from its database. Posts it could not delete remain the merchant's copy in that workspace.</li>
+  <li>App uninstall: every connected channel is paused. The merchant sees that the channel was paused when CartBell was uninstalled, and must resume it after reinstalling. Shopify sessions for the store are deleted immediately. The store is marked uninstalled, its plan is reset to Free, its pixel ID is cleared, pending Slack connection attempts are deleted and the pixel ingest key is rotated. Store settings, destination records, their encrypted credentials and cart activity records are retained so a reinstall can restore them. Uninstall does not immediately erase all stored data, and does not delete posts already in Discord or Slack.</li>
   <li>Shop deletion: when Shopify sends a shop/redact webhook, CartBell deletes the store record and its associated destinations, activity records, identifiers, notification references and usage records. Shopify sessions for the store are also deleted. This process does not delete posts already delivered to Discord or Slack.</li>
 </ul>
 <p>Marking a cart as abandoned changes its status and updates its notification. It does not delete the data. The default abandonment interval is 24 hours of inactivity and can be changed by the merchant.</p>
-<p>Database deletion does not necessarily remove information from Discord or Slack. The merchant must manage remaining posts and copies in its workspace, including posts that CartBell could not delete during a customer-redaction request.</p>
+<p>Database deletion does not necessarily remove information from Discord or Slack, because those messages are the merchant's copy. The merchant must manage remaining posts and copies in its workspace, including posts that CartBell could not delete during a customer-redaction request, posts left after the 90-day activity cleanup, and posts left after a shop-redaction request.</p>
 
 <h2>Your rights and how to contact us</h2>
 <p>Depending on applicable law and the legal basis for processing, individuals may request access to their personal data, correction, deletion, restriction of processing or data portability, and may object to processing based on legitimate interests. Where processing relies on consent, consent may be withdrawn without affecting the lawfulness of processing before withdrawal.</p>
@@ -209,12 +210,13 @@
           <img src="/icon.png" alt="" width="38" height="38">
           <span>CartBell</span>
         </a>
-        <p>Real-time cart &amp; checkout alerts in Discord and Slack.</p>
+        <p>Real-time cart &amp; checkout alerts in Discord, Slack and a live feed in Shopify.</p>
       </div>
       <nav class="footer-col" aria-labelledby="footer-product">
         <h2 id="footer-product">Product</h2>
         <ul>
           <li><a href="/#features">Features</a></li>
+          <li><a href="/#live-feed">Live feed</a></li>
           <li><a href="/#how-it-works">How it works</a></li>
           <li><a href="/#pricing">Pricing</a></li>
           <li><a href="/#faq">FAQ</a></li>
@@ -230,7 +232,7 @@
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>© <span id="year">2026</span> CartBell. Shopify, Discord and Slack are trademarks of their respective owners.</p>
+      <p>© <span id="year">2026</span> CartBell, by Hrafnastudio. Shopify, Discord and Slack are trademarks of their respective owners.</p>
       <p>Made in Reykjavik, Iceland</p>
     </div>
   </div>

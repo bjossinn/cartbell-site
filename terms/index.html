@@ -111,7 +111,7 @@
 <p>Effective date: December 4, 2026</p>
 
 <h2>Agreement and service</h2>
-<p>These Terms govern your use of CartBell, the Shopify app operated by Björn Ingi Björnsson, Reykjavik, Iceland. Our website is cartbell.site. Contact us at bjorn@cartbell.site.</p>
+<p>These Terms govern your use of CartBell, the Shopify app by Hrafnastudio, operated by Björn Ingi Björnsson, Reykjavik, Iceland. Our website is cartbell.site. Contact us at bjorn@cartbell.site.</p>
 <p>By installing or using CartBell, you agree to these Terms on behalf of the merchant and confirm that you have authority to do so.</p>
 <p>CartBell displays recent cart, checkout and order activity in a live feed inside Shopify admin and posts or updates notifications in the Discord or Slack channels you connect.</p>
 
@@ -144,8 +144,8 @@
   <li>Compliance information: we will provide information needed to demonstrate compliance with our processor obligations and allow and contribute to audits as required by applicable data-protection law.</li>
   <li>Deletion and return: we will follow your lawful instructions to delete or return retained shopper data at the end of the service, unless applicable law requires retention. Routine retention, uninstall and Shopify redaction processes operate as described in the Privacy Policy. Contact bjorn@cartbell.site to give instructions or request assistance.</li>
 </ul>
-<p>The current Shopify customers/data_request handler identifies matching records and logs their thread IDs; it does not automatically generate or send a customer data export. This does not replace the parties' obligations to handle requests under applicable law.</p>
-<p>Automatic activity cleanup and Shopify shop redaction leave existing Discord and Slack posts in place. Customer redaction attempts to delete associated posts before deleting matching database records. You remain responsible for managing remaining posts and copies in your workspace.</p>
+<p>When Shopify sends a customers/data_request webhook, CartBell records the request so you can download the matching cart activity from Settings, under Customer data requests. This does not replace the parties' obligations to handle requests under applicable law.</p>
+<p>Messages already posted to your Discord or Slack channels are your copy. Automatic activity cleanup and Shopify shop redaction leave those posts in place. When Shopify sends a customer redaction request, CartBell deletes the associated posts where it can, then deletes the matching database records. You remain responsible for managing remaining posts and copies in your workspace.</p>
 
 <h2>Availability and disclaimers</h2>
 <p>To the extent permitted by law, CartBell is provided as available and without warranties of uninterrupted operation, complete event capture or error-free notification delivery. Its operation depends on Shopify and, where connected, Discord or Slack.</p>
@@ -157,7 +157,7 @@
 
 <h2>Termination</h2>
 <p>You may stop using CartBell by uninstalling it from Shopify. We may suspend or terminate access if your use breaches these Terms, violates applicable law or threatens the security of the service.</p>
-<p>Uninstall immediately deletes Shopify sessions but retains store settings, destinations and cart activity pending the deletion processes described in the Privacy Policy. It does not remove existing Discord or Slack posts. The Data Processing obligations continue for as long as we retain shopper data on your behalf.</p>
+<p>Uninstall immediately deletes Shopify sessions and pauses every connected channel. Store settings, destinations and cart activity are retained pending the deletion processes described in the Privacy Policy. After a reinstall, you must resume a channel to start posting again. Uninstall does not remove existing Discord or Slack posts. The Data Processing obligations continue for as long as we retain shopper data on your behalf.</p>
 
 <h2>Governing law and changes</h2>
 <p>These Terms are governed by the laws of Iceland, subject to any mandatory rights and protections that apply.</p>
@@ -176,12 +176,13 @@
           <img src="/icon.png" alt="" width="38" height="38">
           <span>CartBell</span>
         </a>
-        <p>Real-time cart &amp; checkout alerts in Discord and Slack.</p>
+        <p>Real-time cart &amp; checkout alerts in Discord, Slack and a live feed in Shopify.</p>
       </div>
       <nav class="footer-col" aria-labelledby="footer-product">
         <h2 id="footer-product">Product</h2>
         <ul>
           <li><a href="/#features">Features</a></li>
+          <li><a href="/#live-feed">Live feed</a></li>
           <li><a href="/#how-it-works">How it works</a></li>
           <li><a href="/#pricing">Pricing</a></li>
           <li><a href="/#faq">FAQ</a></li>
@@ -197,7 +198,7 @@
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>© <span id="year">2026</span> CartBell. Shopify, Discord and Slack are trademarks of their respective owners.</p>
+      <p>© <span id="year">2026</span> CartBell, by Hrafnastudio. Shopify, Discord and Slack are trademarks of their respective owners.</p>
       <p>Made in Reykjavik, Iceland</p>
     </div>
   </div>
