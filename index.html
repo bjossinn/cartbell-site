@@ -752,13 +752,37 @@
   /* ---------- Recording: a large play button until it starts ---------- */
   var video = $('.film video');
   var play = $('.film-play');
-  if (window.matchMedia('(max-width: 600px)').matches) {
-    video.poster = '/media/cartbell-cart-to-order-phone.jpg';
-    video.src = '/media/cartbell-cart-to-order-phone.mp4';
+  /* Two cuts with the same timeline. The frame changes shape at the same width
+     (styles.css), so the cut follows it, also when a phone is turned mid-play. */
+  var narrow = window.matchMedia('(max-width: 600px)');
+  var cut = '';       /* '' is the wide cut from the HTML */
+  var begun = false;  /* nothing loads until someone presses play */
+  var resume = null;  /* where to continue while the other cut loads */
+  function fitCut() {
+    var next = narrow.matches ? '-phone' : '';
+    if (next === cut || document.fullscreenElement || video.webkitDisplayingFullscreen) return;
+    cut = next;
+    if (begun && !resume) resume = { time: video.currentTime, playing: !video.paused };
+    if (resume) video.preload = 'auto';
+    video.poster = '/media/cartbell-cart-to-order' + cut + '.jpg';
+    video.src = '/media/cartbell-cart-to-order' + cut + '.mp4';
   }
+  video.addEventListener('loadedmetadata', function () {
+    if (!resume) return;
+    var r = resume;
+    resume = null;
+    video.currentTime = r.time;
+    if (!r.playing) return;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+  fitCut();
+  narrow.addEventListener('change', fitCut);
+  document.addEventListener('fullscreenchange', fitCut);
+  video.addEventListener('webkitendfullscreen', fitCut);
   video.controls = false;
   play.hidden = false;
-  function started() { play.hidden = true; video.controls = true; }
+  function started() { begun = true; play.hidden = true; video.controls = true; }
   play.addEventListener('click', function () {
     started();
     video.focus();
