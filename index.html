@@ -122,8 +122,8 @@
         </button>
       </div>
       <ol class="track-steps" aria-labelledby="track-title">
-        <li class="is-done"><button type="button" disabled><span class="track-time">2:02 PM</span><span class="track-label">Cart started</span><span class="track-sum">$69.00</span></button></li>
-        <li class="is-done"><button type="button" disabled><span class="track-time">2:05 PM</span><span class="track-label">Item added</span><span class="track-sum">$84.00</span></button></li>
+        <li class="is-done"><button type="button" disabled><span class="track-time">2:02 PM</span><span class="track-label">Started</span><span class="track-sum">$69.00</span></button></li>
+        <li class="is-done"><button type="button" disabled><span class="track-time">2:05 PM</span><span class="track-label">Updated</span><span class="track-sum">$84.00</span></button></li>
         <li class="is-done"><button type="button" disabled><span class="track-time">2:08 PM</span><span class="track-label">Checkout</span><span class="track-sum">$84.00</span></button></li>
         <li class="is-done"><button type="button" disabled><span class="track-time">2:11 PM</span><span class="track-label">Delivery</span><span class="track-sum">$84.00</span></button></li>
         <li class="is-done is-current"><button type="button" disabled><span class="track-time">2:14 PM</span><span class="track-label">Paid</span><span class="track-sum">$84.00</span></button></li>
@@ -326,7 +326,7 @@
         <button type="button" class="feed-chip" data-filter="purchased" aria-pressed="false" disabled>Purchased</button>
         <button type="button" class="feed-chip" data-filter="abandoned" aria-pressed="false" disabled>Abandoned</button>
       </div>
-      <div class="feed-list">
+      <div class="feed-list" tabindex="0" role="region" aria-label="Example carts">
         <div class="feed-card" data-status="purchased">
           <div class="feed-card-top"><span class="feed-badge feed-badge--purchased">Purchased</span><strong>Cart #T4 · Order #1001</strong><span class="feed-ago">just now</span></div>
           <div class="feed-meta"><strong>$84.00</strong><span>💰 Paid</span><span>2 items</span><span>📍 Reykjavik, Iceland</span><span>👤 Jamie Cole · ja•••@example.com</span></div>
@@ -409,7 +409,7 @@
         </video>
         <button class="film-play" type="button" hidden>
           <span class="film-play-disc"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
-          Watch it happen <span class="film-play-time">25 sec, no sound</span>
+          <span>Watch it happen</span> <span class="film-play-time">25 sec, no sound</span>
         </button>
       </div>
       <figcaption id="film-text">Recorded in a Shopify test store and shortened. A shopper adds a snowboard, CartBell posts the cart to Discord, the shopper changes the quantity to 2, and after checkout the same post shows the paid order.</figcaption>
@@ -680,6 +680,7 @@
     var s = stages[index];
     var before = livePost.offsetHeight;
     $('.msg-body', livePost).innerHTML = postHtml(s, from);
+    older.classList.toggle('has-room', chatBody.offsetHeight - livePost.offsetHeight > 130);
     var grown = livePost.offsetHeight - before;
     if (animate && grown > 0 && !reduce.matches && livePost.animate) {
       livePost.parentNode.animate([{ transform: 'translateY(' + grown + 'px)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
@@ -742,6 +743,7 @@
     chip.addEventListener('click', function () {
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
       $$('.feed-card').forEach(function (card) {
+        card.parentNode.scrollTop = 0;
         card.hidden = chip.dataset.filter !== 'all' && card.dataset.status !== chip.dataset.filter;
       });
     });
@@ -750,6 +752,10 @@
   /* ---------- Recording: a large play button until it starts ---------- */
   var video = $('.film video');
   var play = $('.film-play');
+  if (window.matchMedia('(max-width: 600px)').matches) {
+    video.poster = '/media/cartbell-cart-to-order-phone.jpg';
+    video.src = '/media/cartbell-cart-to-order-phone.mp4';
+  }
   video.controls = false;
   play.hidden = false;
   function started() { play.hidden = true; video.controls = true; }
