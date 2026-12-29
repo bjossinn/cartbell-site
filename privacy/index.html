@@ -108,7 +108,7 @@
   <div class="container">
     <article class="legal">
 <h1>Privacy Policy</h1>
-<p>Effective date: December 4, 2026</p>
+<p>Effective date: December 29, 2026</p>
 
 <h2>Who we are</h2>
 <p>CartBell is a Shopify app by Hrafnastudio, operated by Björn Ingi Björnsson, Reykjavik, Iceland. Our website is cartbell.site. For privacy questions or requests, contact bjorn@cartbell.site.</p>
@@ -130,7 +130,7 @@
 <h2>Shopper information and its sources</h2>
 <p>CartBell receives shopper activity through a Shopify storefront web pixel and Shopify cart, checkout and order webhooks.</p>
 <p>The pixel is configured for analytics only and runs only when the visitor's privacy choices allow analytics. It uses Shopify's browser identifier and a cart token obtained from the storefront cart cookie or the cart ID available at page load. If a visitor declines analytics, the pixel does not run. Cart and order activity can still arrive through Shopify webhooks, with a less detailed checkout timeline.</p>
-<p>CartBell posts a cart to a connected channel, and shows it in the in-app live feed, only after Shopify confirms it through a cart, checkout or order webhook. Pixel events alone are not posted or shown. Unconfirmed pixel-only activity is discarded after one hour and does not count toward a plan's monthly cart limit.</p>
+<p>CartBell posts a cart to a connected channel, and shows it in the in-app live feed, only after Shopify confirms it through a cart, checkout or order webhook. Pixel events alone are not posted or shown. Unconfirmed pixel-only activity does not count toward a plan's monthly cart limit. We delete it at the next hourly cleanup once the record is more than an hour old.</p>
 <p>Depending on the event and the information available, CartBell processes:</p>
 <ul>
   <li>Store domain, event names and timestamps, Shopify pixel browser identifier, cart token, checkout token, order ID and order name.</li>
@@ -179,7 +179,7 @@
 <ul>
   <li>Automatic activity cleanup: a background job deletes cart activity records whose last activity is older than the configured retention period, which defaults to 90 days. Associated identifiers and notification references are deleted with those records. Existing Discord and Slack posts remain in place.</li>
   <li>Other store records: store settings, destination records and monthly usage records are not covered by the 90-day activity cleanup. They are removed through the shop-redaction process described below.</li>
-  <li>Slack connection setup: authorisation state values are deleted after use, after 10 minutes, or on uninstall.</li>
+  <li>Slack connection setup: an unused connection link expires after 30 minutes. Once you open the link, you have 30 minutes to finish connecting. We remove expired authorisation state values within about an hour, during the next hourly cleanup. We also remove them when you connect successfully or uninstall CartBell.</li>
   <li>Customer data requests: when Shopify sends a customers/data_request webhook, CartBell records the request and looks up matching activity using the customer email address, phone number, customer ID and requested order IDs. The merchant can download that data as a file from Settings, under Customer data requests. Data-request records are removed after 90 days, or earlier if a matching customer redaction arrives.</li>
   <li>Customer deletion requests: when Shopify sends a customers/redact webhook, CartBell identifies matching retained records using the customer email address, phone number, customer ID and requested order IDs. It then deletes the related Discord and Slack posts where it can (queued, with retries), and deletes the matching activity records and stored data requests from its database. Posts it could not delete remain the merchant's copy in that workspace.</li>
   <li>App uninstall: every connected channel is paused. The merchant sees that the channel was paused when CartBell was uninstalled, and must resume it after reinstalling. Shopify sessions for the store are deleted immediately. The store is marked uninstalled, its plan is reset to Free, its pixel ID is cleared, pending Slack connection attempts are deleted and the pixel ingest key is rotated. Store settings, destination records, their encrypted credentials and cart activity records are retained so a reinstall can restore them. Uninstall does not immediately erase all stored data, and does not delete posts already in Discord or Slack.</li>
